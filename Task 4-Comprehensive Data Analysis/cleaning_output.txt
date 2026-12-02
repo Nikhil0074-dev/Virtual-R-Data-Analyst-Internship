@@ -1,0 +1,46 @@
+@@audit
+Rows x columns: (569, 31)
+Missing cells: 0
+Duplicate rows: 0
+Non-numeric feature columns: 0
+Infinite values: 0
+Negative values: 0
+Diagnosis labels: ['B', 'M']
+Rows with concave_points_mean == 0: 13
+  of which benign: 13
+  of which concavity_mean also 0: 13
+@@outlier
+1.5 x IQR outlier flags
+feature              total  benign malignant
+radius_mean             14       0        14
+texture_mean             7       2         5
+smoothness_mean          6       3         3
+compactness_mean        16       0        16
+concave_points_mean     10       0        10
+symmetry_mean           15       6         9
+Rows with any flag: 48 (benign 11, malignant 37)
+Malignant share: flagged 77.1%, all rows 37.3%
+@@skew
+feature               raw skew  log1p skew
+radius_mean              0.942       0.349
+texture_mean             0.650       0.019
+smoothness_mean          0.456       0.407
+compactness_mean         1.190       1.043
+concave_points_mean      1.171       1.083
+symmetry_mean            0.726       0.633
+@@repeat
+Repeated stratified 10-fold CV (20 repeats, seed 42), all 569 rows
+Full (6)
+  accuracy     mean 0.9372  SD 0.0296
+  sensitivity  mean 0.9045  SD 0.0619
+  AUC          mean 0.9855  SD 0.0108
+Reduced (4)
+  accuracy     mean 0.9388  SD 0.0294
+  sensitivity  mean 0.9054  SD 0.0623
+  AUC          mean 0.9855  SD 0.0107
+@@ci
+95% Wilson intervals, reduced model, test set, threshold 0.5
+  accuracy     104/113 = 0.920  [0.856, 0.958]
+  sensitivity  38/42 = 0.905  [0.779, 0.962]
+  specificity  66/71 = 0.930  [0.846, 0.970]
+  precision    38/43 = 0.884  [0.755, 0.949]
